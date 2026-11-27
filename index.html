@@ -37,14 +37,64 @@
             box-shadow: 0 0 25px rgba(0,0,0,0.08);
             position: relative;
             min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Estilo base para integrar imágenes sobre fondos claros */
+        .deco-img {
+            max-width: 100%;
+            height: auto;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            object-fit: contain;
+        }
+
+        /* Difumina el borde cuadriculado de las flores para que se fundan con el rosita */
+        .floral-blend {
+            mix-blend-mode: multiply;
+            filter: contrast(1.12) brightness(1.04) saturate(1.1);
+            -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 45%, rgba(0,0,0,0.55) 68%, transparent 88%);
+            mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 45%, rgba(0,0,0,0.55) 68%, transparent 88%);
+        }
+
+        /* Moño extendido hasta cerca de los bordes de la sección */
+        .mono-frame-blend {
+            width: 100%;
+            max-width: 470px;
+            height: 102px;
+            margin: 0 auto 14px;
+            display: block;
+            mix-blend-mode: multiply;
+            filter: contrast(1.05) brightness(1.02);
+            -webkit-mask-image: radial-gradient(ellipse 88% 76% at 50% 50%, #000 68%, rgba(0,0,0,0.65) 86%, transparent 99%);
+            mask-image: radial-gradient(ellipse 88% 76% at 50% 50%, #000 68%, rgba(0,0,0,0.65) 86%, transparent 99%);
         }
 
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, #fff5f6 0%, #ffebef 100%);
-            padding: 40px 20px 30px;
+            padding: 45px 20px 35px;
             position: relative;
             border-bottom: 2px solid #f3d5db;
+        }
+
+        .hero-corner-tl {
+            position: absolute;
+            top: -10px;
+            left: -12px;
+            width: 175px;
+            height: 175px;
+            z-index: 1;
+        }
+
+        .hero-corner-tr {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            width: 175px;
+            height: 175px;
+            transform: scaleX(-1);
+            z-index: 1;
         }
 
         .header-title {
@@ -52,72 +102,94 @@
             color: var(--rose-gold);
             font-size: 1.2rem;
             letter-spacing: 4px;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
         }
 
         .name {
             font-family: 'Alex Brush', cursive;
-            font-size: 6rem;
-            color: rgb(202, 129, 129);
+            font-size: 4rem;
+            color: var(--rose-gold);
             line-height: 1.1;
-            margin-bottom: 20px;
-            text-shadow: 6px 1px 2px rgba(0, 0, 0, 0.077);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
         }
 
-        /* Geometric Badge 15 */
-        .number-15-container {
-            width: 140px;
-            height: 140px;
-            margin: 20px auto;
+        /* Contenedor central con imagen 15.jpeg y marco */
+        .number-15-wrapper {
             position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 15px auto;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 2;
         }
 
-        .geo-frame {
+        .marco-bg {
             position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            border: 2px solid var(--gold);
-            transform: rotate(45deg);
         }
 
-        .geo-frame::before {
-            content: '';
-            position: absolute;
-            top: -6px; left: -6px; right: -6px; bottom: -6px;
-            border: 1px solid var(--primary);
-        }
-
-        .number-15 {
-            font-family: 'Cinzel', serif;
-            font-size: 4rem;
-            font-weight: 700;
-            color: var(--rose-gold);
+        .img-15 {
+            width: 120px;
+            height: 120px;
+            position: relative;
             z-index: 2;
-            background: #fff5f6;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #f3d5db;
+        }
+
+        .butterfly-float {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            top: 8px;
+            right: 6px;
+            z-index: 3;
+            transform: rotate(15deg);
         }
 
         .intro-phrase {
-            font-size: 1.25rem;
-            font-family: Garamond, serif;
+            font-size: 0.95rem;
+            font-style: italic;
             color: var(--dark-pink);
-            margin: 25px 20px 10px;
+            margin: 20px 20px 10px;
             line-height: 1.5;
+            position: relative;
+            z-index: 2;
+        }
+
+        .deco-divider {
+            width: 190px;
+            height: 65px;
+            margin: 12px auto 0;
+            display: block;
+            position: relative;
+            z-index: 2;
         }
 
         /* Section Styling */
         .section {
             padding: 30px 25px;
             border-bottom: 1px dashed #eed6dc;
+            position: relative;
+        }
+
+        /* Sección de fecha y cuenta regresiva desplazada hacia abajo */
+        .countdown-section {
+            padding: 24px 20px 46px;
+            border-bottom: 1px dashed #eed6dc;
+            position: relative;
+            background: #ffffff;
+        }
+
+        .countdown-content {
+            margin-top: 12px;
         }
 
         .section-title {
@@ -126,6 +198,21 @@
             color: var(--rose-gold);
             margin-bottom: 15px;
             letter-spacing: 2px;
+        }
+
+        .section-flor-cristal {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 12px;
+            display: block;
+        }
+
+        /* Florecitas entre padres y padrinos */
+        .middle-flor {
+            width: 96px;
+            height: 96px;
+            margin: 4px auto 14px;
+            display: block;
         }
 
         /* Countdown */
@@ -162,7 +249,7 @@
             background: #faf4f5;
             padding: 20px;
             border-radius: 12px;
-            margin-bottom: 15px;
+            position: relative;
         }
 
         .family-role {
@@ -179,24 +266,6 @@
             line-height: 1.4;
         }
 
-        /* Aviso Note */
-        .aviso {
-            background: #fbf9f6;
-            border: 1px dashed #e2d2c1;
-            border-radius: 10px;
-            padding: 12px 18px;
-            margin: 20px 25px 0;
-            font-size: 0.82rem;
-            color: #7d6b63;
-            line-height: 1.5;
-        }
-
-        .aviso .aviso-note {
-            font-size: 0.82rem;
-            color: #7d6b63;
-            line-height: 1.45;
-        }
-
         /* Event Details */
         .event-card {
             background: #fff;
@@ -205,6 +274,7 @@
             padding: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
             margin-top: 15px;
+            position: relative;
         }
 
         .event-icon {
@@ -219,12 +289,40 @@
             margin: 8px 0;
         }
 
-        /* Gift Rain */
+        .card-flor-corner {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 65px;
+            height: 65px;
+        }
+
+        /* Gift Rain: flor integrada con el fondo rosita de la tarjeta */
         .gift-box {
             background: linear-gradient(135deg, #fff9fa 0%, #fff0f3 100%);
             border: 1px solid #f5d0d7;
-            padding: 20px;
+            padding: 28px 20px 24px;
             border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-flor-top-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 122px;
+            height: 122px;
+            z-index: 1;
+            mix-blend-mode: multiply;
+            filter: contrast(1.06) brightness(1.03);
+            -webkit-mask-image: radial-gradient(circle at 35% 35%, #000 52%, rgba(0,0,0,0.5) 75%, transparent 96%);
+            mask-image: radial-gradient(circle at 35% 35%, #000 52%, rgba(0,0,0,0.5) 75%, transparent 96%);
+        }
+
+        .gift-content {
+            position: relative;
+            z-index: 2;
         }
 
         /* Buttons */
@@ -248,6 +346,19 @@
             transform: scale(0.98);
         }
 
+        .btn-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .cursor-hint {
+            width: 38px;
+            height: 38px;
+            position: absolute;
+            right: -14px;
+            bottom: -12px;
+        }
+
         /* Form */
         .form-group {
             margin-bottom: 15px;
@@ -269,11 +380,19 @@
             font-family: inherit;
         }
 
+        /* Footer */
         footer {
-            padding: 20px;
+            padding: 25px 20px;
             font-size: 0.8rem;
             color: #999;
-            background: #fafafa;
+            background: #fdf6f7;
+        }
+
+        .footer-unicorn {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 12px;
+            display: block;
         }
     </style>
 </head>
@@ -282,28 +401,37 @@
 <div class="container">
     <!-- Hero -->
     <div class="hero">
+        <img src="img/flor1.jpeg" alt="" class="deco-img floral-blend hero-corner-tl">
+        <img src="img/flor2.jpeg" alt="" class="deco-img floral-blend hero-corner-tr">
+
         <div class="header-title">¡Mis Quince Años!</div>
         <div class="name">Sara Lucia</div>
         
-        <div class="number-15-container">
-            <div class="geo-frame"></div>
-            <div class="number-15">15</div>
+        <div class="number-15-wrapper">
+            <img src="img/marco foto.jpeg" alt="" class="deco-img marco-bg">
+            <img src="img/15.jpeg" alt="15 Años" class="deco-img img-15">
+            <img src="img/mariposa.jpeg" alt="" class="deco-img butterfly-float">
         </div>
-        <br>
 
         <p class="intro-phrase">
             "Te invito a celebrar este día muy especial junto a mis seres queridos."
         </p>
+        <img src="img/deco1.jpeg" alt="" class="deco-img deco-divider">
     </div>
 
     <!-- Countdown -->
-    <div class="section">
-        <div class="section-title">Sábado | 19 | Diciembre 2026</div>
-        <div class="countdown-grid" id="countdown">
-            <div class="count-item"><div class="count-number" id="days">00</div><div class="count-label">Días</div></div>
-            <div class="count-item"><div class="count-number" id="hours">00</div><div class="count-label">Hs</div></div>
-            <div class="count-item"><div class="count-number" id="minutes">00</div><div class="count-label">Min</div></div>
-            <div class="count-item"><div class="count-number" id="seconds">00</div><div class="count-label">Seg</div></div>
+    <div class="countdown-section">
+        <img src="img/moño.jpeg" alt="" class="mono-frame-blend">
+
+        <div class="countdown-content">
+            <img src="img/flor-cristal.jpeg" alt="" class="deco-img floral-blend section-flor-cristal">
+            <div class="section-title">Sábado | 19 | Diciembre 2026</div>
+            <div class="countdown-grid" id="countdown">
+                <div class="count-item"><div class="count-number" id="days">00</div><div class="count-label">Días</div></div>
+                <div class="count-item"><div class="count-number" id="hours">00</div><div class="count-label">Hs</div></div>
+                <div class="count-item"><div class="count-number" id="minutes">00</div><div class="count-label">Min</div></div>
+                <div class="count-item"><div class="count-number" id="seconds">00</div><div class="count-label">Seg</div></div>
+            </div>
         </div>
     </div>
 
@@ -316,6 +444,9 @@
                 Priscila Cecilia Moreno Valdovinos
             </div>
         </div>
+
+        <img src="img/flor3.jpeg" alt="" class="deco-img floral-blend middle-flor">
+
         <div class="family-card">
             <div class="family-role">Mis Padrinos</div>
             <div class="family-names">
@@ -336,9 +467,13 @@
             <p><strong>Parroquia de Ntra. Sra. de Guadalupe</strong></p>
             <p>Armería, Colima.</p>
             <div class="event-time"><i class="fa-regular fa-clock"></i> 7:00 P.M.</div>
-            <a href="https://maps.google.com/?q=Parroquia+de+Nuestra+Senora+de+Guadalupe+Armeria+Colima" target="_blank" class="btn">
-                <i class="fa-solid fa-location-dot"></i> Ver en Mapa
-            </a>
+            <div class="btn-wrapper">
+                <a href="https://maps.google.com/?q=Parroquia+de+Nuestra+Senora+de+Guadalupe+Armeria+Colima" target="_blank" class="btn">
+                    <i class="fa-solid fa-location-dot"></i> Ver en Mapa
+                </a>
+                <img src="img/cursor.jpeg" alt="" class="deco-img cursor-hint">
+            </div>
+            <img src="img/flor4.jpeg" alt="" class="deco-img card-flor-corner">
         </div>
 
         <!-- Recepción / Fiesta -->
@@ -347,30 +482,26 @@
             <h3>Recepción / Fiesta</h3>
             <p><strong>Terraza de Eventos Real Primavera</strong></p>
             <p>Armería, Colima.</p>
-            <div class="event-time"><i class="fa-regular fa-clock"></i> 8:30 P.M.</div>
+            <div class="event-time"><i class="fa-regular fa-clock"></i> 9:00 P.M.</div>
             <a href="https://maps.app.goo.gl/8S8Sp3rchHFe1A1g7" target="_blank" class="btn">
                 <i class="fa-solid fa-location-dot"></i> Ver en Mapa
             </a>
+            <img src="img/flor5.jpeg" alt="" class="deco-img card-flor-corner">
         </div>
     </div>
 
     <!-- Gifts -->
     <div class="section">
         <div class="gift-box">
-            <i class="fa-solid fa-envelope-open-text event-icon"></i>
-            <div class="section-title" style="font-size: 1.1rem;">Lluvia de Sobres</div>
-            <p style="font-size: 0.9rem; line-height: 1.4;">
-                Tu presencia es lo más importante en este día tan especial. Pero si deseas obsequiarme algo, agradecemos que sea en efectivo a través de una lluvia de sobres.
-            </p>
+            <img src="img/flor6.jpeg" alt="" class="gift-flor-top-left">
+            <div class="gift-content">
+                <i class="fa-solid fa-envelope-open-text event-icon"></i>
+                <div class="section-title" style="font-size: 1.1rem;">Lluvia de Sobres</div>
+                <p style="font-size: 0.9rem; line-height: 1.4;">
+                    Tu presencia es lo más importante en este día tan especial. Pero si deseas obsequiarme algo, agradecemos que sea en efectivo a través de una lluvia de sobres.
+                </p>
+            </div>
         </div>
-    </div>
-
-    <!-- aviso -->
-    <div class="aviso">
-        <p>
-            <i class="fa-solid fa-circle-info" style="margin-right: 5px; opacity: 0.7;"></i>
-            Para esta celebración contaremos con bebidas sin alcohol. Si gustas disfrutar de alguna bebida de tu preferencia, puedes traerla contigo. ¡Gracias por acompañarnos en este día tan especial!
-        </p>
     </div>
 
     <!-- RSVP -->
@@ -394,17 +525,25 @@
     </div>
 
     <footer>
+        <img src="img/unicornio.jpeg" alt="Unicornio" class="deco-img footer-unicorn">
         Con cariño, Sara Lucia ♡ 2026
     </footer>
 </div>
 
 <script>
     // Cuenta regresiva al 19 de Diciembre de 2026 19:00:00
-    const eventDate = new Date('December 19, 2026 19:00:00').getTime();
+    const targetTimestamp = new Date(2026, 11, 19, 19, 0, 0).getTime();
 
-    const updateCountdown = () => {
-        const now = new Date().getTime();
-        const difference = eventDate - now;
+    function updateCountdown() {
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+        const now = Date.now();
+        const difference = targetTimestamp - now;
 
         if (difference > 0) {
             const days = Math.floor(difference / (1000 * 60 * 60 * 24));
@@ -412,14 +551,22 @@
             const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-            document.getElementById('days').innerText = String(days).padStart(2, '0');
-            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        } else {
+            daysEl.textContent = '00';
+            hoursEl.textContent = '00';
+            minutesEl.textContent = '00';
+            secondsEl.textContent = '00';
         }
-    };
+    }
 
-    setInterval(updateCountdown, 1000);
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    });
     updateCountdown();
 
     // RSVP vía WhatsApp (Número: 313-106-1292)
@@ -427,7 +574,7 @@
         e.preventDefault();
         const name = document.getElementById('guestName').value;
         const count = document.getElementById('guestCount').value;
-        const phone = "523131061292"; // Formato internacional
+        const phone = "523131061292";
         
         const message = `Hola, confirmo mi asistencia a los XV de Sara Lucia.%0A%0A- Nombre: ${encodeURIComponent(name)}%0A- Personas: ${count}`;
         window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
