@@ -40,6 +40,67 @@
             overflow: hidden;
         }
 
+        /* Lluvia sutil y lenta de florecitas en toda la página */
+        .falling-petals-layer {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .petal-item {
+            position: absolute;
+            top: -40px;
+            width: var(--petal-size, 18px);
+            height: var(--petal-size, 18px);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: petalFall var(--fall-duration, 18s) linear var(--fall-delay, 0s) infinite;
+        }
+
+        .petal-blossom {
+            width: 100%;
+            height: 100%;
+            display: block;
+            animation: petalSway var(--sway-duration, 5s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translate3d(0, -36px, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: var(--petal-opacity, 0.28);
+            }
+            88% {
+                opacity: var(--petal-opacity, 0.28);
+            }
+            100% {
+                transform: translate3d(var(--drift-x, 24px), calc(100vh + 45px), 0) rotate(220deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes petalSway {
+            0% {
+                transform: translateX(-8px) rotate(-6deg);
+            }
+            100% {
+                transform: translateX(8px) rotate(8deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .falling-petals-layer {
+                display: none;
+            }
+        }
+
         /* Estilo base para integrar imágenes sobre fondos claros */
         .deco-img {
             max-width: 100%;
@@ -80,10 +141,10 @@
 
         .hero-corner-tl {
             position: absolute;
-            top: -10px;
-            left: -12px;
-            width: 175px;
-            height: 175px;
+            top: -16px;
+            left: -26px;
+            width: 162px;
+            height: 162px;
             z-index: 1;
         }
 
@@ -99,10 +160,16 @@
 
         .header-title {
             font-family: 'Cinzel', serif;
-            color: var(--rose-gold);
-            font-size: 1.2rem;
-            letter-spacing: 4px;
-            margin-bottom: 5px;
+            color: #7a3e48;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: radial-gradient(ellipse at center, rgba(255, 245, 247, 0.88) 0%, rgba(255, 245, 247, 0.55) 68%, transparent 100%);
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+            display: inline-block;
             position: relative;
             z-index: 2;
         }
@@ -113,45 +180,71 @@
             color: var(--rose-gold);
             line-height: 1.1;
             margin-bottom: 15px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            text-shadow: 0 2px 6px rgba(255, 255, 255, 0.85);
             position: relative;
             z-index: 2;
         }
 
-        /* Contenedor central con imagen 15.jpeg y marco */
+        /* Contenedor circular dorado para num15 */
         .number-15-wrapper {
             position: relative;
-            width: 220px;
-            height: 220px;
-            margin: 15px auto;
+            width: 210px;
+            height: 210px;
+            margin: 18px auto;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 2;
         }
 
-        .marco-bg {
-            position: absolute;
-            inset: 0;
+        .gold-circle-frame {
             width: 100%;
             height: 100%;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, #f3d27a 0%, #d4af37 45%, #a67c1e 100%);
+            box-shadow: 0 8px 20px rgba(180, 140, 45, 0.25), inset 0 0 0 2px #fff7db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
-        .img-15 {
-            width: 120px;
-            height: 120px;
+        .gold-circle-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fff9fb;
+            border: 2px solid #f7e4a6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
             position: relative;
-            z-index: 2;
+        }
+
+        .img-num15 {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(0.9);
+            mix-blend-mode: multiply;
+            pointer-events: none;
         }
 
         .butterfly-float {
             position: absolute;
-            width: 58px;
-            height: 58px;
-            top: 8px;
-            right: 6px;
+            width: 72px;
+            height: 72px;
+            top: -10px;
+            right: -12px;
             z-index: 3;
+            object-fit: contain;
+            pointer-events: none;
             transform: rotate(15deg);
+            filter: contrast(1.18) brightness(1.02) saturate(1.15);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0,0,0,0.45) 54%, transparent 72%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0,0,0,0.45) 54%, transparent 72%);
         }
 
         .intro-phrase {
@@ -180,6 +273,17 @@
             position: relative;
         }
 
+        /* Sección de Padres y Padrinos con flor3.jpeg de fondo */
+        .family-section {
+            padding: 34px 25px;
+            border-bottom: 1px dashed #eed6dc;
+            position: relative;
+            background-image: linear-gradient(rgba(255, 250, 251, 0.72), rgba(255, 245, 248, 0.72)), url('img/flor3.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
         /* Sección de fecha y cuenta regresiva desplazada hacia abajo */
         .countdown-section {
             padding: 24px 20px 46px;
@@ -204,14 +308,6 @@
             width: 115px;
             height: 115px;
             margin: 0 auto 12px;
-            display: block;
-        }
-
-        /* Florecitas entre padres y padrinos */
-        .middle-flor {
-            width: 96px;
-            height: 96px;
-            margin: 4px auto 14px;
             display: block;
         }
 
@@ -246,10 +342,18 @@
 
         /* Family Info */
         .family-card {
-            background: #faf4f5;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(238, 214, 220, 0.85);
             padding: 20px;
             border-radius: 12px;
+            margin-bottom: 18px;
             position: relative;
+            font-family: 'Lucida Handwriting', cursive;
+            backdrop-filter: blur(2px);
+        }
+
+        .family-card:last-child {
+            margin-bottom: 0;
         }
 
         .family-role {
@@ -271,10 +375,16 @@
             background: #fff;
             border: 1px solid #eee;
             border-radius: 15px;
-            padding: 20px;
+            padding: 24px 20px 22px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
             margin-top: 15px;
             position: relative;
+            overflow: hidden;
+        }
+
+        .event-card-content {
+            position: relative;
+            z-index: 2;
         }
 
         .event-icon {
@@ -289,15 +399,38 @@
             margin: 8px 0;
         }
 
-        .card-flor-corner {
+        /* Ceremonia: más a la izquierda para no tapar los textos */
+        .flor-ceremonia-trail {
             position: absolute;
-            bottom: 6px;
-            right: 6px;
-            width: 65px;
-            height: 65px;
+            top: 6px;
+            left: -6px;
+            width: 96px;
+            height: 230px;
+            z-index: 1;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            filter: contrast(1.06) brightness(1.03);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.4) 85%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.4) 85%, transparent 100%);
         }
 
-        /* Gift Rain: flor integrada con el fondo rosita de la tarjeta */
+        /* Recepción: más arriba para liberar los títulos y bajar curvándose a la derecha */
+        .flor-recepcion-arc {
+            position: absolute;
+            top: -12px;
+            left: 58px;
+            width: 350px;
+            height: 215px;
+            z-index: 1;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            transform: rotate(10deg);
+            filter: contrast(1.06) brightness(1.03);
+            -webkit-mask-image: radial-gradient(ellipse 84% 70% at 64% 25%, #000 42%, rgba(0,0,0,0.45) 74%, transparent 96%);
+            mask-image: radial-gradient(ellipse 84% 70% at 64% 25%, #000 42%, rgba(0,0,0,0.45) 74%, transparent 96%);
+        }
+
+        /* Gift Rain: sin cambios */
         .gift-box {
             background: linear-gradient(135deg, #fff9fa 0%, #fff0f3 100%);
             border: 1px solid #f5d0d7;
@@ -398,6 +531,8 @@
 </head>
 <body>
 
+<div class="falling-petals-layer" id="fallingPetals" aria-hidden="true"></div>
+
 <div class="container">
     <!-- Hero -->
     <div class="hero">
@@ -408,9 +543,12 @@
         <div class="name">Sara Lucia</div>
         
         <div class="number-15-wrapper">
-            <img src="img/marco foto.jpeg" alt="" class="deco-img marco-bg">
-            <img src="img/15.jpeg" alt="15 Años" class="deco-img img-15">
-            <img src="img/mariposa.jpeg" alt="" class="deco-img butterfly-float">
+            <div class="gold-circle-frame">
+                <div class="gold-circle-inner">
+                    <img src="img/num15.jpg" alt="15 Años" class="img-num15" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='img/num15.jpeg';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='img/num15.png';}">
+                </div>
+            </div>
+            <img src="img/mariposa.jpeg" alt="" class="butterfly-float">
         </div>
 
         <p class="intro-phrase">
@@ -426,6 +564,7 @@
         <div class="countdown-content">
             <img src="img/flor-cristal.jpeg" alt="" class="deco-img floral-blend section-flor-cristal">
             <div class="section-title">Sábado | 19 | Diciembre 2026</div>
+            <div class="section-title">Faltan solo:</div>
             <div class="countdown-grid" id="countdown">
                 <div class="count-item"><div class="count-number" id="days">00</div><div class="count-label">Días</div></div>
                 <div class="count-item"><div class="count-number" id="hours">00</div><div class="count-label">Hs</div></div>
@@ -436,16 +575,14 @@
     </div>
 
     <!-- Family -->
-    <div class="section">
+    <div class="family-section">
         <div class="family-card">
             <div class="family-role">Mis Padres</div>
             <div class="family-names">
-                Adolfo Aguayo Chávez<br>
-                Priscila Cecilia Moreno Valdovinos
+                Priscila Cecilia Moreno Valdovinos<br>
+                Adolfo Aguayo Chávez
             </div>
         </div>
-
-        <img src="img/flor3.jpeg" alt="" class="deco-img floral-blend middle-flor">
 
         <div class="family-card">
             <div class="family-role">Mis Padrinos</div>
@@ -462,31 +599,35 @@
         
         <!-- Ceremonia Religiosa -->
         <div class="event-card">
-            <i class="fa-solid fa-church event-icon"></i>
-            <h3>Ceremonia Religiosa</h3>
-            <p><strong>Parroquia de Ntra. Sra. de Guadalupe</strong></p>
-            <p>Armería, Colima.</p>
-            <div class="event-time"><i class="fa-regular fa-clock"></i> 7:00 P.M.</div>
-            <div class="btn-wrapper">
-                <a href="https://maps.google.com/?q=Parroquia+de+Nuestra+Senora+de+Guadalupe+Armeria+Colima" target="_blank" class="btn">
-                    <i class="fa-solid fa-location-dot"></i> Ver en Mapa
-                </a>
-                <img src="img/cursor.jpeg" alt="" class="deco-img cursor-hint">
+            <img src="img/flor4.jpeg" alt="" class="flor-ceremonia-trail">
+            <div class="event-card-content">
+                <i class="fa-solid fa-church event-icon"></i>
+                <h3>Ceremonia Religiosa</h3>
+                <p><strong>Parroquia de Ntra. Sra. de Guadalupe</strong></p>
+                <p>Armería, Colima.</p>
+                <div class="event-time"><i class="fa-regular fa-clock"></i> 7:00 P.M.</div>
+                <div class="btn-wrapper">
+                    <a href="https://maps.google.com/?q=Parroquia+de+Nuestra+Senora+de+Guadalupe+Armeria+Colima" target="_blank" class="btn">
+                        <i class="fa-solid fa-location-dot"></i> Ver en Mapa
+                    </a>
+                    <img src="img/cursor.jpeg" alt="" class="deco-img cursor-hint">
+                </div>
             </div>
-            <img src="img/flor4.jpeg" alt="" class="deco-img card-flor-corner">
         </div>
 
-        <!-- Recepción / Fiesta -->
+        <!-- Recepción -->
         <div class="event-card" style="margin-top: 25px;">
-            <i class="fa-solid fa-glass-cheers event-icon"></i>
-            <h3>Recepción / Fiesta</h3>
-            <p><strong>Terraza de Eventos Real Primavera</strong></p>
-            <p>Armería, Colima.</p>
-            <div class="event-time"><i class="fa-regular fa-clock"></i> 9:00 P.M.</div>
-            <a href="https://maps.app.goo.gl/8S8Sp3rchHFe1A1g7" target="_blank" class="btn">
-                <i class="fa-solid fa-location-dot"></i> Ver en Mapa
-            </a>
-            <img src="img/flor5.jpeg" alt="" class="deco-img card-flor-corner">
+            <img src="img/flor5.jpeg" alt="" class="flor-recepcion-arc">
+            <div class="event-card-content">
+                <i class="fa-solid fa-glass-cheers event-icon"></i>
+                <h3>Recepción</h3>
+                <p><strong>Terraza de Eventos Real Primavera</strong></p>
+                <p>Armería, Colima.</p>
+                <div class="event-time"><i class="fa-regular fa-clock"></i> 8:30 P.M.</div>
+                <a href="https://maps.app.goo.gl/8S8Sp3rchHFe1A1g7" target="_blank" class="btn">
+                    <i class="fa-solid fa-location-dot"></i> Ver en Mapa
+                </a>
+            </div>
         </div>
     </div>
 
@@ -531,6 +672,52 @@
 </div>
 
 <script>
+    // Florecitas cayendo lentamente y de forma sutil en toda la página
+    function initFallingPetals() {
+        const layer = document.getElementById('fallingPetals');
+        if (!layer || layer.dataset.initialized === 'true') return;
+        layer.dataset.initialized = 'true';
+
+        const isSmallScreen = window.innerWidth < 520;
+        const totalPetals = isSmallScreen ? 11 : 15;
+
+        for (let i = 0; i < totalPetals; i++) {
+            const item = document.createElement('div');
+            item.className = 'petal-item';
+
+            const leftPercent = ((i + 0.35) / totalPetals) * 94 + 3;
+            const size = 14 + (i % 4) * 3;
+            const fallDuration = 15 + (i % 5) * 2.5;
+            const fallDelay = -((i * 1.9) % fallDuration);
+            const swayDuration = 4.2 + (i % 3) * 1.1;
+            const swayDelay = -(i * 0.7);
+            const driftX = (i % 2 === 0 ? 1 : -1) * (16 + (i % 3) * 8);
+            const opacity = 0.22 + (i % 3) * 0.05;
+
+            item.style.left = `${leftPercent}%`;
+            item.style.setProperty('--petal-size', `${size}px`);
+            item.style.setProperty('--fall-duration', `${fallDuration}s`);
+            item.style.setProperty('--fall-delay', `${fallDelay}s`);
+            item.style.setProperty('--sway-duration', `${swayDuration}s`);
+            item.style.setProperty('--sway-delay', `${swayDelay}s`);
+            item.style.setProperty('--drift-x', `${driftX}px`);
+            item.style.setProperty('--petal-opacity', opacity.toFixed(2));
+
+            item.innerHTML = `
+                <svg class="petal-blossom" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="16" cy="7.5" rx="4.2" ry="6" fill="#f3b6c4"/>
+                    <ellipse cx="24.2" cy="13.5" rx="4.2" ry="6" transform="rotate(72 24.2 13.5)" fill="#f7c9d4"/>
+                    <ellipse cx="21" cy="23.2" rx="4.2" ry="6" transform="rotate(144 21 23.2)" fill="#f3b6c4"/>
+                    <ellipse cx="11" cy="23.2" rx="4.2" ry="6" transform="rotate(216 11 23.2)" fill="#f7c9d4"/>
+                    <ellipse cx="7.8" cy="13.5" rx="4.2" ry="6" transform="rotate(288 7.8 13.5)" fill="#f3b6c4"/>
+                    <circle cx="16" cy="15.5" r="2.7" fill="#e7b86a"/>
+                </svg>
+            `;
+
+            layer.appendChild(item);
+        }
+    }
+
     // Cuenta regresiva al 19 de Diciembre de 2026 19:00:00
     const targetTimestamp = new Date(2026, 11, 19, 19, 0, 0).getTime();
 
@@ -564,9 +751,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        initFallingPetals();
         updateCountdown();
         setInterval(updateCountdown, 1000);
     });
+    initFallingPetals();
     updateCountdown();
 
     // RSVP vía WhatsApp (Número: 313-106-1292)
