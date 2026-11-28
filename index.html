@@ -373,7 +373,7 @@
 
         /* Event Details */
         .event-card {
-            background: #fff;
+            background: #ffffff;
             border: 1px solid #eee;
             border-radius: 15px;
             padding: 24px 20px 22px;
@@ -400,38 +400,44 @@
             margin: 8px 0;
         }
 
-        /* Ceremonia: más a la izquierda para no tapar los textos */
+        /* Ceremonia: fondo integrado sin recuadro visible sobre la tarjeta blanca */
         .flor-ceremonia-trail {
             position: absolute;
-            top: 6px;
-            left: -6px;
-            width: 96px;
-            height: 230px;
+            top: 4px;
+            left: -8px;
+            width: 104px;
+            height: 235px;
             z-index: 1;
             pointer-events: none;
             mix-blend-mode: multiply;
-            filter: contrast(1.06) brightness(1.03);
-            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.4) 85%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.4) 85%, transparent 100%);
+            filter: contrast(1.02) brightness(1.06);
+            -webkit-mask-image:
+                linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.35) 82%, transparent 98%),
+                linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 68%, transparent 96%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.35) 82%, transparent 98%),
+                linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 68%, transparent 96%);
+            mask-composite: intersect;
         }
 
-        /* Recepción: más arriba para liberar los títulos y bajar curvándose a la derecha */
+        /* Recepción: fondo difuminado de forma suave sobre la tarjeta blanca */
         .flor-recepcion-arc {
             position: absolute;
-            top: -12px;
-            left: 58px;
-            width: 350px;
-            height: 215px;
+            top: -10px;
+            left: 56px;
+            width: 356px;
+            height: 220px;
             z-index: 1;
             pointer-events: none;
             mix-blend-mode: multiply;
             transform: rotate(10deg);
-            filter: contrast(1.06) brightness(1.03);
-            -webkit-mask-image: radial-gradient(ellipse 84% 70% at 64% 25%, #000 42%, rgba(0,0,0,0.45) 74%, transparent 96%);
-            mask-image: radial-gradient(ellipse 84% 70% at 64% 25%, #000 42%, rgba(0,0,0,0.45) 74%, transparent 96%);
+            filter: contrast(1.02) brightness(1.06);
+            -webkit-mask-image: radial-gradient(ellipse 74% 62% at 62% 28%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0.45) 62%, transparent 88%);
+            mask-image: radial-gradient(ellipse 74% 62% at 62% 28%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0.45) 62%, transparent 88%);
         }
 
-        /* Gift Rain: sin cambios */
+        /* Gift Rain: fondo fundido con el degradado rosado de la caja */
         .gift-box {
             background: linear-gradient(135deg, #fff9fa 0%, #fff0f3 100%);
             border: 1px solid #f5d0d7;
@@ -443,15 +449,16 @@
 
         .gift-flor-top-left {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 122px;
-            height: 122px;
+            top: -4px;
+            left: -4px;
+            width: 132px;
+            height: 132px;
             z-index: 1;
+            pointer-events: none;
             mix-blend-mode: multiply;
-            filter: contrast(1.06) brightness(1.03);
-            -webkit-mask-image: radial-gradient(circle at 35% 35%, #000 52%, rgba(0,0,0,0.5) 75%, transparent 96%);
-            mask-image: radial-gradient(circle at 35% 35%, #000 52%, rgba(0,0,0,0.5) 75%, transparent 96%);
+            filter: contrast(1.02) brightness(1.05);
+            -webkit-mask-image: radial-gradient(circle at 28% 28%, rgba(0,0,0,0.92) 36%, rgba(0,0,0,0.42) 66%, transparent 90%);
+            mask-image: radial-gradient(circle at 28% 28%, rgba(0,0,0,0.92) 36%, rgba(0,0,0,0.42) 66%, transparent 90%);
         }
 
         .gift-content {
